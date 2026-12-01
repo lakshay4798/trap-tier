@@ -211,8 +211,9 @@ func _physics_process(delta: float) -> void:
 			$"../spikes3".visible = true
 			$"../spikes4".visible = true
 		#pass
-	if "level_26":
+	if "level_27" in get_tree().current_scene.name.to_lower():
 		pass
+		#$"../realdoor".visible = true
 
 
 	if "endscene" in get_tree().current_scene.name.to_lower():
@@ -257,3 +258,7 @@ func _on_button_pressed() -> void:
 	click.play()
 	await get_tree().create_timer(0.3).timeout
 	get_tree().change_scene_to_file("res://TSCN/start.tscn")
+
+
+
+	

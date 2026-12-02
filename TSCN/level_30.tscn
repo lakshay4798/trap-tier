@@ -419,7 +419,7 @@ expand_margin_bottom = 2.0
 [node name="ColorRect" type="ColorRect" parent="." unique_id=940411434]
 offset_right = 1280.0
 offset_bottom = 720.0
-color = Color(1, 0, 0, 1)
+color = Color(1, 0.55, 0.55, 1)
 
 [node name="door" parent="." unique_id=243384013 instance=ExtResource("1_gqdc7")]
 position = Vector2(455.00003, 52.999996)

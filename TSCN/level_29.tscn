@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dfb77smoa0rd0" path="res://TSCN/player.tscn" id="2_p23cj"]
 [ext_resource type="PackedScene" uid="uid://ckxwu2efa3hvi" path="res://TSCN/door.tscn" id="3_xail0"]
 [ext_resource type="PackedScene" uid="uid://dn7ji2w8lb5un" path="res://TSCN/death.tscn" id="4_p23cj"]
+[ext_resource type="PackedScene" uid="uid://2ccboynr3dqo" path="res://TSCN/level_30.tscn" id="4_vn4jm"]
 [ext_resource type="FontFile" uid="uid://duu2xft1cxyhx" path="res://ASSET/Square-Black.ttf" id="6_mjxpc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mjxpc"]
@@ -236,6 +237,7 @@ tile_set = SubResource("TileSet_vn4jm")
 
 [node name="door" parent="." unique_id=243384013 instance=ExtResource("3_xail0")]
 position = Vector2(241, 202)
+next_level_scene = ExtResource("4_vn4jm")
 
 [node name="player" parent="." unique_id=2030552630 instance=ExtResource("2_p23cj")]
 position = Vector2(34, 581)
@@ -264,7 +266,7 @@ scale = Vector2(0.065, 2)
 position = Vector2(636, -7)
 scale = Vector2(2, 1)
 
-[node name="Label3" type="Label" parent="." unique_id=1927685024]
+[node name="Label" type="Label" parent="." unique_id=1927685024]
 offset_left = 20.0
 offset_top = 4.0
 offset_right = 66.0

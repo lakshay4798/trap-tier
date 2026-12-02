@@ -47,6 +47,11 @@ func _ready() -> void:
 		await get_tree().create_timer(5.0).timeout
 		if is_instance_valid(level8label):
 			level8label.visible = true
+			
+	if "level_30" in get_tree().current_scene.name.to_lower():
+		await get_tree().create_timer(5.0).timeout
+		$"../Label2".show()
+		
 	#if "level_10" in get_tree().current_scene.name.to_lower():
 		#gravity = 10000.0
 
@@ -236,6 +241,11 @@ func _physics_process(delta: float) -> void:
 			velocity.y = -400
 		#await get_tree().create_timer(3).timeout
 		#velocity.y = 100
+	
+	if "level_30" in get_tree().current_scene.name.to_lower():
+		if Input.is_key_pressed(KEY_L):
+			#$"../door2".wrong_door = false
+			$"../TileMapLayer2".clear()
 
 	if "endscene" in get_tree().current_scene.name.to_lower():
 		#set_physics_process(false)

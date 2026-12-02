@@ -214,7 +214,28 @@ func _physics_process(delta: float) -> void:
 	if "level_27" in get_tree().current_scene.name.to_lower():
 		pass
 		#$"../realdoor".visible = true
+		
+	if "level_28" in get_tree().current_scene.name.to_lower():
+		if Input.is_key_pressed(KEY_S):
+			scale = Vector2(0.1,0.1)
+		#else:
+			#scale = Vector2(0.5,0.5)
+		if Input.is_key_pressed(KEY_B):
+			$death.play()
+			$deathparticles.emitting = true
+			$AnimatedSprite2D.visible = false
+			$CollisionShape2D.set_deferred("disabled", true)
+			set_physics_process(false)
+			
+			await get_tree().create_timer(1).timeout
+			$"../Label4".show()
 
+
+	if "level_29" in get_tree().current_scene.name.to_lower():
+		if Input.is_key_pressed(KEY_SPACE):
+			velocity.y = -400
+		#await get_tree().create_timer(3).timeout
+		#velocity.y = 100
 
 	if "endscene" in get_tree().current_scene.name.to_lower():
 		#set_physics_process(false)

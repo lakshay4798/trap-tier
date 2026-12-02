@@ -273,10 +273,3 @@ theme_override_fonts/font = ExtResource("5_1svw7")
 theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxFlat_1svw7")
 text = "level 26"
-
-[node name="Label2" type="Label" parent="." unique_id=299243189]
-offset_left = 26.0
-offset_top = 29.0
-offset_right = 1261.0
-offset_bottom = 52.0
-text = "ek level bnani h jisme 4-5 fake door honge aur 1 real or dusri level player ke button change krne wali level or uske agli level apni hi kisis level ka idea use krenge "

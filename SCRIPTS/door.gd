@@ -44,6 +44,7 @@ func _on_body_entered(body: Node2D) -> void:
 			wrongdoor_sound.play()
 			if "start" in get_tree().current_scene.name.to_lower():
 				$"../Label5".visible = true
+				$"../Label4".hide()
 			return
 		body.set_physics_process(false)
 

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://da35dyvfmh0fs"]
+
+[ext_resource type="Script" uid="uid://cs2o8ne6q2sx1" path="res://SCRIPTS/bounce.gd" id="1_70hsh"]
+[ext_resource type="AudioStream" uid="uid://bfdaljclvxj24" path="res://ASSET/freesound_community-jump-sound-14839.mp3" id="2_kc2wx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ji0yt"]
+size = Vector2(95.71433, 52.857246)
+
+[node name="bounce" type="Area2D" unique_id=1779506190]
+script = ExtResource("1_70hsh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=586810348]
+position = Vector2(602.5, 701.5)
+scale = Vector2(0.6999997, 0.6999997)
+shape = SubResource("RectangleShape2D_ji0yt")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1751254911]
+stream = ExtResource("2_kc2wx")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

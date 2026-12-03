@@ -2,9 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://ckxwu2efa3hvi" path="res://TSCN/door.tscn" id="1_8evnb"]
 [ext_resource type="Texture2D" uid="uid://y8mg04ll7n2c" path="res://ASSET/black.png" id="1_j5kbn"]
+[ext_resource type="PackedScene" uid="uid://cmo55vi8d4w86" path="res://TSCN/level_32.tscn" id="2_jkkmg"]
 [ext_resource type="PackedScene" uid="uid://dfb77smoa0rd0" path="res://TSCN/player.tscn" id="3_ji0yt"]
 [ext_resource type="PackedScene" uid="uid://dn7ji2w8lb5un" path="res://TSCN/death.tscn" id="4_ji0yt"]
-[ext_resource type="Script" uid="uid://cs2o8ne6q2sx1" path="res://SCRIPTS/bounce.gd" id="5_6drsh"]
+[ext_resource type="PackedScene" uid="uid://da35dyvfmh0fs" path="res://TSCN/bounce.tscn" id="5_sqc6v"]
 [ext_resource type="FontFile" uid="uid://duu2xft1cxyhx" path="res://ASSET/Square-Black.ttf" id="6_sqc6v"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ucm5j"]
@@ -206,9 +207,6 @@ sources/0 = SubResource("TileSetAtlasSource_ucm5j")
 
 [sub_resource type="PrismMesh" id="PrismMesh_6drsh"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ji0yt"]
-size = Vector2(95.71433, 52.857246)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jkkmg"]
 bg_color = Color(0, 0, 0, 1)
 corner_radius_top_left = 5
@@ -229,6 +227,7 @@ offset_bottom = 720.0
 
 [node name="door" parent="." unique_id=243384013 instance=ExtResource("1_8evnb")]
 position = Vector2(247, 186)
+next_level_scene = ExtResource("2_jkkmg")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=601988720]
 tile_map_data = PackedByteArray("AAAAAAgAAAADAAIAAAABAAgAAAADAAIAAAACAAgAAAADAAIAAAADAAgAAAADAAIAAAAEAAgAAAADAAIAAAAFAAgAAAADAAIAAAAGAAgAAAADAAIAAAAHAAgAAAADAAIAAABGACgAAAADAAIAAABGACkAAAADAAIAAABGACoAAAADAAIAAABGACsAAAADAAIAAABGACwAAAADAAIAAABHACgAAAADAAIAAABHACkAAAADAAIAAABHACoAAAADAAIAAABHACsAAAADAAIAAABHACwAAAADAAIAAABIACgAAAADAAIAAABIACkAAAADAAIAAABIACoAAAADAAIAAABIACsAAAADAAIAAABIACwAAAADAAIAAABJACgAAAADAAIAAABJACkAAAADAAIAAABJACoAAAADAAIAAABJACsAAAADAAIAAABJACwAAAADAAIAAABKACgAAAADAAIAAABKACkAAAADAAIAAABKACoAAAADAAIAAABKACsAAAADAAIAAABKACwAAAADAAIAAABLACgAAAADAAIAAABLACkAAAADAAIAAABLACoAAAADAAIAAABLACsAAAADAAIAAABLACwAAAADAAIAAABMACgAAAADAAIAAABMACkAAAADAAIAAABMACoAAAADAAIAAABMACsAAAADAAIAAABMACwAAAADAAIAAABNACgAAAADAAIAAABNACkAAAADAAIAAABNACoAAAADAAIAAABNACsAAAADAAIAAABNACwAAAADAAIAAABOACgAAAADAAIAAABOACkAAAADAAIAAABOACoAAAADAAIAAABOACsAAAADAAIAAABOACwAAAADAAIAAABPACgAAAADAAIAAABPACkAAAADAAIAAABPACoAAAADAAIAAABPACsAAAADAAIAAABPACwAAAADAAIAAAAAACsAAAAGAAkAAAAAACwAAAAGAAkAAAAAACoAAAAGAAkAAAABACoAAAAGAAkAAAABACsAAAAGAAkAAAABACwAAAAGAAkAAAACACoAAAAGAAkAAAACACsAAAAGAAkAAAACACwAAAAGAAkAAAADACoAAAAGAAkAAAADACsAAAAGAAkAAAADACwAAAAGAAkAAAAEACoAAAAGAAkAAAAEACsAAAAGAAkAAAAEACwAAAAGAAkAAAAFACoAAAAGAAkAAAAFACsAAAAGAAkAAAAFACwAAAAGAAkAAAAGACoAAAAGAAkAAAAGACsAAAAGAAkAAAAGACwAAAAGAAkAAAAHACoAAAAGAAkAAAAHACsAAAAGAAkAAAAHACwAAAAGAAkAAAAIACoAAAAGAAkAAAAIACsAAAAGAAkAAAAIACwAAAAGAAkAAAAAACgAAAAGAAkAAAAAACkAAAAGAAkAAAABACgAAAAGAAkAAAABACkAAAAGAAkAAAACACgAAAAGAAkAAAACACkAAAAGAAkAAAADACgAAAAGAAkAAAADACkAAAAGAAkAAAAEACgAAAAGAAkAAAAEACkAAAAGAAkAAAAFACgAAAAGAAkAAAAFACkAAAAGAAkAAAAGACgAAAAGAAkAAAAGACkAAAAGAAkAAAAHACgAAAAGAAkAAAAHACkAAAAGAAkAAAAIACgAAAAGAAkAAAAIACkAAAAGAAkAAAA=")
@@ -267,13 +266,7 @@ mesh = SubResource("PrismMesh_6drsh")
 position = Vector2(-178.57144, 717.1429)
 scale = Vector2(0.1, 2)
 
-[node name="bounce" type="Area2D" parent="." unique_id=2083712029]
-script = ExtResource("5_6drsh")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="bounce" unique_id=406187954]
-position = Vector2(602.5, 701.5)
-scale = Vector2(0.6999997, 0.6999997)
-shape = SubResource("RectangleShape2D_ji0yt")
+[node name="bounce" parent="." unique_id=1779506190 instance=ExtResource("5_sqc6v")]
 
 [node name="death" parent="." unique_id=1367839828 instance=ExtResource("4_ji0yt")]
 position = Vector2(594, 734)
@@ -289,4 +282,10 @@ theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxFlat_jkkmg")
 text = "level 31"
 
-[connection signal="body_entered" from="bounce" to="bounce" method="_on_body_entered"]
+[node name="Label2" type="Label" parent="." unique_id=491071247]
+offset_left = 524.0
+offset_top = 9.0
+offset_right = 709.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "TRY TO JUMP ON SPIKES"
